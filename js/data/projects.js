@@ -8,6 +8,14 @@ const PIPELINE_STEPS = [
   'Power BI dashboard'
 ];
 
+const MEDALLION_STEPS = [
+  'Extract from API',
+  'Bronze: raw Delta table',
+  'Silver: cleaned rates',
+  'Gold: daily trends',
+  'Quality checks'
+];
+
 const CHART_BARS = [38, 58, 50, 74, 66, 86, 96];
 
 const PHONE_TASKS = [
@@ -24,6 +32,14 @@ const PROJECT_VISUALS = {
     <div class="viz">
       <div class="pipe">
         ${PIPELINE_STEPS.map((step) => `<div class="st">${step}</div>`).join('')}
+        <span class="dot"></span>
+      </div>
+    </div>`,
+
+  medallion: `
+    <div class="viz">
+      <div class="pipe">
+        ${MEDALLION_STEPS.map((step) => `<div class="st">${step}</div>`).join('')}
         <span class="dot"></span>
       </div>
     </div>`,
@@ -83,13 +99,24 @@ const PROJECT_VISUALS = {
     <div class="viz">
       <div class="gh">
         <div class="r">WelzCode<small>Profile and overview</small></div>
-        <div class="r">Data platform<small>Coming soon</small></div>
+        <div class="r">SA Market Data Pipeline<small>Databricks and PySpark</small></div>
         <div class="r">Coursework<small>Java, Python and Streamlit</small></div>
       </div>
     </div>`
 };
 
 const PROJECTS = [
+  {
+    id: 'sa-market',
+    title: 'SA Market Data Pipeline',
+    kind: 'Data engineering',
+    visual: 'medallion',
+    text: 'A daily batch pipeline on Databricks that tracks the rand against the US dollar, euro and British pound. Rates are pulled from a public API, moved through Bronze, Silver and Gold Delta tables, and checked for quality before anyone uses them.',
+    mine: 'I built it end to end: API extraction in Python, cleaning and trend calculations in PySpark, automated data quality checks and a Databricks Job that runs every day and emails me if a run fails.',
+    stack: ['Databricks', 'PySpark', 'Delta Lake', 'Spark SQL', 'Python'],
+    repo: 'https://github.com/WelzCode/sa-market-data-pipeline',
+    links: []
+  },
   {
     id: 'platform',
     title: 'End-to-end data platform',
